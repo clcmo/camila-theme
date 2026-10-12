@@ -7,20 +7,20 @@
       <?php if ($thumb) : ?><figure class="produto__capa"><img src="<?php echo esc_url($thumb); ?>" alt="Capa de <?php echo esc_attr($title); ?>"></figure><?php endif; ?>
       <div class="produto__painel">
         <?php if ($productShortDescription) : ?><div class="prosa produto__descricao-curta"><?php echo wp_kses_post($productShortDescription); ?></div><?php endif; ?>
-        <div class="produto__compra" aria-label="Comprar produto">
-          <?php if ($productPrice) : ?><div class="produto__preco"><?php echo wp_kses_post($productPrice); ?></div><?php endif; ?>
-          <?php if ($affiliateUrl) : ?><a class="produto__cta" href="<?php echo esc_url($affiliateUrl); ?>" target="_blank" rel="nofollow sponsored noopener"><?php echo esc_html($affiliateButtonText ?: 'Comprar'); ?></a>
-          <?php elseif ($productPurchaseForm) : ?><?php echo $productPurchaseForm; ?><?php endif; ?>
-          <?php if ($physicalEditionUrl || $ebookEditionUrl) : ?>
-            <div class="produto__alternativas">
-              <?php if ($physicalEditionUrl) : ?><a class="produto__pill" href="<?php echo esc_url($physicalEditionUrl); ?>" target="_blank" rel="nofollow sponsored noopener">Comprar edição física</a><?php endif; ?>
-              <?php if ($ebookEditionUrl) : ?><a class="produto__pill" href="<?php echo esc_url($ebookEditionUrl); ?>" target="_blank" rel="nofollow sponsored noopener">Comprar e-book</a><?php endif; ?>
-            </div>
-          <?php endif; ?>
-        </div>
       </div>
     </section>
     <div class="prosa produto__descricao-completa"><?php echo wp_kses_post($content); ?></div>
+    <div class="produto__compra" aria-label="Comprar produto">
+      <?php if ($productPrice) : ?><div class="produto__preco"><?php echo wp_kses_post($productPrice); ?></div><?php endif; ?>
+      <?php if ($affiliateUrl) : ?><a class="produto__cta" href="<?php echo esc_url($affiliateUrl); ?>" target="_blank" rel="nofollow sponsored noopener"><?php echo esc_html($affiliateButtonText ?: 'Comprar'); ?></a>
+      <?php elseif ($productPurchaseForm) : ?><?php echo $productPurchaseForm; ?><?php endif; ?>
+      <?php if ($physicalEditionUrl || $ebookEditionUrl) : ?>
+        <div class="produto__alternativas">
+          <?php if ($physicalEditionUrl) : ?><a class="produto__pill" href="<?php echo esc_url($physicalEditionUrl); ?>" target="_blank" rel="nofollow sponsored noopener">Comprar edição física</a><?php endif; ?>
+          <?php if ($ebookEditionUrl) : ?><a class="produto__pill" href="<?php echo esc_url($ebookEditionUrl); ?>" target="_blank" rel="nofollow sponsored noopener">Comprar e-book</a><?php endif; ?>
+        </div>
+      <?php endif; ?>
+    </div>
   <?php else : ?>
     <?php if ($thumb) : ?><figure class="texto-completo__foto"><img src="<?php echo esc_url($thumb); ?>" alt=""></figure><?php endif; ?>
     <div class="prosa"><?php echo wp_kses_post($content); ?></div>
