@@ -275,6 +275,11 @@ p {
 .texto-completo .texto-completo__data {
   margin-left: clamp(0px, 24%, 20rem);
 }
+.texto-completo--artigo .texto-completo__data {
+  margin-top: -1.5rem;
+  margin-bottom: 2rem;
+  font: 500 0.88rem/1.4 var(--sans);
+}
 .texto-completo__foto {
   margin: 0 0 3rem;
 }
