@@ -17,7 +17,34 @@ final class AssetsController
             [], null
         );
         wp_enqueue_style('clo-theme', CLO_URI . '/assets/css/theme.css', ['clo-fonts'], CLO_VERSION);
+
+        if (is_front_page() || is_page('livros') || is_singular('livro')) {
+            self::enqueueModule('home');
+        }
+        if (is_front_page() || is_page(['videos', 'sons']) || is_singular(['video', 'som'])) {
+            self::enqueueModule('media');
+        }
+        if (is_home() || is_archive() || is_search()) {
+            self::enqueueModule('blog');
+        }
+        if (is_page('contato')) {
+            self::enqueueModule('forms');
+        }
+        if (is_singular('product')) {
+            self::enqueueModule('product');
+        }
+
         wp_enqueue_script('clo-theme', CLO_URI . '/assets/js/theme.js', [], CLO_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
+    }
+
+    private static function enqueueModule(string $module): void
+    {
+        wp_enqueue_style(
+            'clo-' . $module,
+            CLO_URI . '/assets/css/' . $module . '.css',
+            ['clo-theme'],
+            CLO_VERSION
+        );
     }
 
     public static function enqueueAdmin(string $hook): void

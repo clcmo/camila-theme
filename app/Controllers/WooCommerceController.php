@@ -7,13 +7,14 @@ final class WooCommerceController
 {
     private const PRODUCT_META = '_clo_woocommerce_product_id';
     private const PHYSICAL_EDITION_META = '_clo_physical_edition_url';
+    private const EBOOK_EDITION_META = '_clo_ebook_affiliate_url';
 
     public static function init(): void
     {
         add_action('save_post_' . Book::TYPE, [self::class, 'syncBookProduct'], 20, 3);
         add_action('add_meta_boxes_' . Book::TYPE, [self::class, 'addProductBox']);
-        add_action('woocommerce_product_options_general_product_data', [self::class, 'renderPhysicalEditionField']);
-        add_action('woocommerce_admin_process_product_object', [self::class, 'savePhysicalEditionField']);
+        add_action('woocommerce_product_options_general_product_data', [self::class, 'renderEditionFields']);
+        add_action('woocommerce_admin_process_product_object', [self::class, 'saveEditionFields']);
     }
 
     public static function syncBookProduct(int $postId, \WP_Post $post, bool $update): void
@@ -84,28 +85,38 @@ final class WooCommerceController
         echo '<p>Ao salvar este livro, será criado um produto como rascunho.</p>';
     }
 
-    public static function renderPhysicalEditionField(): void
+    public static function renderEditionFields(): void
     {
         woocommerce_wp_text_input([
             'id'          => self::PHYSICAL_EDITION_META,
             'label'       => 'Link da edição física',
             'type'        => 'url',
             'desc_tip'    => true,
-            'description' => 'URL da edição impressa, exibida na página deste produto.',
+            'description' => 'Link afiliado da edição impressa, exibido na página deste produto.',
+        ]);
+
+        woocommerce_wp_text_input([
+            'id'          => self::EBOOK_EDITION_META,
+            'label'       => 'Link afiliado do e-book',
+            'type'        => 'url',
+            'desc_tip'    => true,
+            'description' => 'No produto físico, este link exibe uma opção para comprar o e-book.',
         ]);
     }
 
-    public static function savePhysicalEditionField(\WC_Product $product): void
+    public static function saveEditionFields(\WC_Product $product): void
     {
-        if (!isset($_POST[self::PHYSICAL_EDITION_META])) {
-            return;
-        }
+        foreach ([self::PHYSICAL_EDITION_META, self::EBOOK_EDITION_META] as $metaKey) {
+            if (!isset($_POST[$metaKey]) || !is_string($_POST[$metaKey])) {
+                continue;
+            }
 
-        $url = esc_url_raw(wp_unslash($_POST[self::PHYSICAL_EDITION_META]));
-        if ($url !== '') {
-            $product->update_meta_data(self::PHYSICAL_EDITION_META, $url);
-        } else {
-            $product->delete_meta_data(self::PHYSICAL_EDITION_META);
+            $url = esc_url_raw(wp_unslash($_POST[$metaKey]));
+            if ($url !== '') {
+                $product->update_meta_data($metaKey, $url);
+            } else {
+                $product->delete_meta_data($metaKey);
+            }
         }
     }
 }
