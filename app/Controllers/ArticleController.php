@@ -12,6 +12,7 @@ final class ArticleController extends Controller
         $isProduct = is_singular('product');
         $product = $isProduct && function_exists('wc_get_product') ? wc_get_product(get_the_ID()) : false;
         $productPrice = '';
+        $productShortDescription = '';
         $productSku = '';
         $productCategories = [];
         $productTags = [];
@@ -22,6 +23,7 @@ final class ArticleController extends Controller
         if ($product instanceof \WC_Product) {
             $GLOBALS['product'] = $product;
             $productPrice = $product->get_price_html();
+            $productShortDescription = apply_filters('woocommerce_short_description', $product->get_short_description());
             $productSku = (string) $product->get_sku();
             $productCategories = self::productTerms($product->get_id(), 'product_cat');
             $productTags = self::productTerms($product->get_id(), 'product_tag');
@@ -46,13 +48,14 @@ final class ArticleController extends Controller
             'ebookEditionUrl' => $isProduct ? (string) get_post_meta(get_the_ID(), '_clo_ebook_affiliate_url', true) : '',
             'isProduct' => $isProduct,
             'productPrice' => $productPrice,
+            'productShortDescription' => $productShortDescription,
             'productSku' => $productSku,
             'productCategories' => $productCategories,
             'productTags' => $productTags,
             'productPurchaseForm' => $productPurchaseForm,
             'affiliateUrl' => $affiliateUrl,
             'affiliateButtonText' => $affiliateButtonText,
-            'bodyClass' => $isProduct ? 'pg-produto' : 'pg-texto',
+            'bodyClass' => $isProduct ? 'pg-produto' . ($affiliateUrl ? ' pg-produto--afiliado' : '') : 'pg-texto',
         ]);
     }
 
