@@ -16,6 +16,47 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { alternar(false); botao.focus(); } });
   }
 
+  document.querySelectorAll('[data-produto-abas]').forEach((tabSet) => {
+    const tabList = tabSet.querySelector('[role="tablist"]');
+    const tabButtons = Array.from(tabSet.querySelectorAll('[role="tab"]'));
+    if (!tabList || !tabButtons.length) return;
+
+    const activateTab = (selectedTab, moveFocus = false) => {
+      tabButtons.forEach((tab) => {
+        const selected = tab === selectedTab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !selected;
+      });
+      if (moveFocus) selectedTab.focus();
+    };
+
+    tabList.addEventListener('click', (event) => {
+      const clickedTab = event.target.closest('[role="tab"]');
+      if (clickedTab && tabButtons.includes(clickedTab)) activateTab(clickedTab);
+    });
+
+    tabList.addEventListener('keydown', (event) => {
+      const focusedTab = event.target.closest('[role="tab"]');
+      const currentIndex = tabButtons.indexOf(focusedTab);
+      if (currentIndex < 0) return;
+
+      let nextIndex = currentIndex;
+      if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabButtons.length;
+      else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabButtons.length) % tabButtons.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = tabButtons.length - 1;
+      else return;
+
+      event.preventDefault();
+      activateTab(tabButtons[nextIndex], true);
+    });
+
+    activateTab(tabButtons.find((tab) => tab.getAttribute('aria-selected') === 'true') || tabButtons[0]);
+    tabSet.classList.add('is-ready');
+  });
+
   /* Vídeos: o player do YouTube só carrega quando a pessoa clica */
   document.addEventListener('click', (e) => {
     const gatilho = e.target.closest('.video__botao');

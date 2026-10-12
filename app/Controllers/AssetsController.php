@@ -33,6 +33,9 @@ final class AssetsController
         if (is_singular('product')) {
             self::enqueueModule('product');
         }
+        if (function_exists('is_shop') && (is_shop() || (function_exists('is_product_taxonomy') && is_product_taxonomy()))) {
+            self::enqueueModule('shop');
+        }
 
         wp_enqueue_script('clo-theme', CLO_URI . '/assets/js/theme.js', [], CLO_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
     }

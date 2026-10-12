@@ -15,6 +15,49 @@ final class WooCommerceController
         add_action('add_meta_boxes_' . Book::TYPE, [self::class, 'addProductBox']);
         add_action('woocommerce_product_options_general_product_data', [self::class, 'renderEditionFields']);
         add_action('woocommerce_admin_process_product_object', [self::class, 'saveEditionFields']);
+        add_action('wp', [self::class, 'setupCatalogOrdering'], 99);
+        add_filter('woocommerce_default_catalog_orderby', [self::class, 'defaultCatalogOrderby']);
+    }
+
+    public static function setupCatalogOrdering(): void
+    {
+        if (!function_exists('is_shop') || !function_exists('is_product_taxonomy')) {
+            return;
+        }
+        if (!is_shop() && !is_product_taxonomy()) {
+            return;
+        }
+
+        remove_action('woocommerce_before_shop_loop', 'woocommerce_result_count', 20);
+        remove_action('woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30);
+        add_action('woocommerce_before_shop_loop', [self::class, 'renderCatalogOrderingButtons'], 30);
+    }
+
+    public static function defaultCatalogOrderby(string $default): string
+    {
+        return 'date';
+    }
+
+    public static function renderCatalogOrderingButtons(): void
+    {
+        $filters = [
+            'date'       => 'Mais recentes',
+            'popularity' => 'Mais vendidas',
+            'rating'     => 'Mais avaliadas',
+        ];
+        $current = isset($_GET['orderby']) && is_string($_GET['orderby'])
+            ? sanitize_key(wp_unslash($_GET['orderby']))
+            : 'date';
+        $baseUrl = remove_query_arg(['paged', 'product-page']);
+
+        echo '<nav class="loja-filtros" aria-label="Ordenar produtos">';
+        echo '<span class="loja-filtros__rotulo">Ordenar por</span>';
+        foreach ($filters as $orderby => $label) {
+            $active = $current === $orderby;
+            $url = add_query_arg('orderby', $orderby, $baseUrl);
+            echo '<a class="loja-filtro' . ($active ? ' is-ativo' : '') . '" href="' . esc_url($url) . '"' . ($active ? ' aria-current="page"' : '') . '>' . esc_html($label) . '</a>';
+        }
+        echo '</nav>';
     }
 
     public static function syncBookProduct(int $postId, \WP_Post $post, bool $update): void

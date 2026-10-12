@@ -146,6 +146,32 @@ p {
   -webkit-mask: var(--mascara) center / contain no-repeat;
   mask: var(--mascara) center / contain no-repeat;
 }
+.marca {
+  margin: 0 auto;
+  color: var(--marca);
+}
+.marca__texto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.marca__arte {
+  display: block;
+  aspect-ratio: 550 / 185;
+  width: 100%;
+  background: linear-gradient(
+      105deg,
+      var(--marca) 0 40%,
+      var(--brilho) 50%,
+      var(--marca) 60% 100%
+    )
+    100% 0 / 260% 100%;
+  -webkit-mask: var(--mascara) center / contain no-repeat;
+  mask: var(--mascara) center / contain no-repeat;
+}
 .topo__menu {
   appearance: none;
   background: none;

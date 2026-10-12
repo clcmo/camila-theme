@@ -3,6 +3,8 @@
   <h1 class="titulo-pagina"><?php echo esc_html($title); ?></h1>
 
   <?php if ($isProduct) : ?>
+    <?php $productTabsPrefix = 'produto-' . (int) get_the_ID(); ?>
+    <?php $hasTechnicalInfo = $productSku || $productCategories || $productTags; ?>
     <section class="produto__resumo" aria-label="Resumo do produto">
       <?php if ($thumb) : ?>
         <figure class="produto__capa">
@@ -15,51 +17,47 @@
         <?php endif; ?>
       </div>
     </section>
-
-    <div class="produto__compra" aria-label="Comprar produto">
-      <?php if ($productPrice) : ?><div class="produto__preco"><?php echo wp_kses_post($productPrice); ?></div><?php endif; ?>
-      <?php if ($affiliateUrl) : ?>
-        <a class="produto__cta" href="<?php echo esc_url($affiliateUrl); ?>" target="_blank" rel="nofollow sponsored noopener"><?php echo esc_html($affiliateButtonText ?: 'Comprar'); ?></a>
-      <?php elseif ($productPurchaseForm) : ?>
-        <?php echo $productPurchaseForm; ?>
-      <?php endif; ?>
-      <?php if ($physicalEditionUrl || $ebookEditionUrl) : ?>
-        <div class="produto__alternativas">
-          <?php if ($physicalEditionUrl) : ?><a class="produto__pill" href="<?php echo esc_url($physicalEditionUrl); ?>" target="_blank" rel="nofollow sponsored noopener">Comprar edição física</a><?php endif; ?>
-          <?php if ($ebookEditionUrl) : ?><a class="produto__pill" href="<?php echo esc_url($ebookEditionUrl); ?>" target="_blank" rel="nofollow sponsored noopener">Comprar e-book</a><?php endif; ?>
+      <div class="produto__abas" data-produto-abas>
+        <div class="produto__abas-nav" role="tablist" aria-label="Informações do produto">
+          <button class="produto__aba" id="<?php echo esc_attr($productTabsPrefix . '-tab-descricao'); ?>" type="button" role="tab" aria-selected="true" aria-controls="<?php echo esc_attr($productTabsPrefix . '-painel-descricao'); ?>">Descrição</button>
+          <?php if ($hasTechnicalInfo) : ?>
+            <button class="produto__aba" id="<?php echo esc_attr($productTabsPrefix . '-tab-tecnica'); ?>" type="button" role="tab" aria-selected="false" aria-controls="<?php echo esc_attr($productTabsPrefix . '-painel-tecnica'); ?>" tabindex="-1">Informações técnicas</button>
+          <?php endif; ?>
         </div>
-      <?php endif; ?>
-    </div>
-
-    <div class="prosa produto__descricao-completa"><?php echo wp_kses_post($content); ?></div>
-    <?php \CamilaOliveira\Core\View::render('partials/newsletter'); ?>
-
-    <?php if ($productSku || $productCategories || $productTags) : ?>
-      <div class="produto__detalhes" aria-label="Detalhes do produto">
-        <?php if ($productCategories) : ?>
-          <div class="produto__grupo">
-            <span class="produto__rotulo">Categorias</span>
-            <?php foreach ($productCategories as $category) : ?>
-              <a class="produto__pill" href="<?php echo esc_url($category['url']); ?>"><?php echo esc_html($category['name']); ?></a>
-            <?php endforeach; ?>
-          </div>
-        <?php endif; ?>
-        <?php if ($productTags) : ?>
-          <div class="produto__grupo">
-            <span class="produto__rotulo">Tags</span>
-            <?php foreach ($productTags as $tag) : ?>
-              <a class="produto__pill" href="<?php echo esc_url($tag['url']); ?>"><?php echo esc_html($tag['name']); ?></a>
-            <?php endforeach; ?>
-          </div>
-        <?php endif; ?>
-        <?php if ($productSku) : ?>
-          <div class="produto__grupo">
-            <span class="produto__rotulo">SKU</span>
-            <span class="produto__pill produto__pill--sku"><?php echo esc_html($productSku); ?></span>
-          </div>
+        <section class="produto__painel-abas" id="<?php echo esc_attr($productTabsPrefix . '-painel-descricao'); ?>" role="tabpanel" aria-labelledby="<?php echo esc_attr($productTabsPrefix . '-tab-descricao'); ?>">
+          <h2 class="sr">Descrição completa</h2>
+          <div class="prosa produto__descricao-completa"><?php echo wp_kses_post($content); ?></div>
+        </section>
+        <?php if ($hasTechnicalInfo) : ?>
+          <section class="produto__painel-abas" id="<?php echo esc_attr($productTabsPrefix . '-painel-tecnica'); ?>" role="tabpanel" aria-labelledby="<?php echo esc_attr($productTabsPrefix . '-tab-tecnica'); ?>">
+            <h2 class="sr">Informações técnicas</h2>
+            <div class="produto__detalhes" aria-label="Detalhes do produto">
+              <?php if ($productCategories) : ?>
+                <div class="produto__grupo">
+                  <span class="produto__rotulo">Categorias</span>
+                  <?php foreach ($productCategories as $category) : ?>
+                    <a class="produto__pill" href="<?php echo esc_url($category['url']); ?>"><?php echo esc_html($category['name']); ?></a>
+                  <?php endforeach; ?>
+                </div>
+              <?php endif; ?>
+              <?php if ($productTags) : ?>
+                <div class="produto__grupo">
+                  <span class="produto__rotulo">Tags</span>
+                  <?php foreach ($productTags as $tag) : ?>
+                    <a class="produto__pill" href="<?php echo esc_url($tag['url']); ?>"><?php echo esc_html($tag['name']); ?></a>
+                  <?php endforeach; ?>
+                </div>
+              <?php endif; ?>
+              <?php if ($productSku) : ?>
+                <div class="produto__grupo">
+                  <span class="produto__rotulo">SKU</span>
+                  <span class="produto__pill produto__pill--sku"><?php echo esc_html($productSku); ?></span>
+                </div>
+              <?php endif; ?>
+            </div>
+          </section>
         <?php endif; ?>
       </div>
-    <?php endif; ?>
   <?php else : ?>
     <?php if ($date) : ?>
       <p class="texto-completo__data">

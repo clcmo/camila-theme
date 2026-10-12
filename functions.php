@@ -7,7 +7,7 @@
  */
 defined('ABSPATH') || exit;
 
-define('CLO_VERSION', '1.0.1');
+define('CLO_VERSION', '1.0.4');
 define('CLO_DIR', get_template_directory());
 define('CLO_URI', get_template_directory_uri());
 

@@ -15,6 +15,7 @@ final class SetupController
         load_theme_textdomain('camila-oliveira', CLO_DIR . '/languages');
         add_theme_support('title-tag');
         add_theme_support('post-thumbnails');
+        add_theme_support('woocommerce');
         add_theme_support('html5', ['search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script']);
         add_theme_support('responsive-embeds');
         add_theme_support('custom-logo', ['height' => 120, 'width' => 120, 'flex-width' => true, 'flex-height' => true]);
