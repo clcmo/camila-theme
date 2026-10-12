@@ -1,4 +1,4 @@
-<?php /** @var string $title @var string $date @var string $dateIso @var string $thumb @var string $content @var string $physicalEditionUrl @var string $ebookEditionUrl @var bool $isProduct @var string $productPrice @var string $productShortDescription @var string $productSku @var array $productCategories @var array $productTags @var string $productPurchaseForm @var string $affiliateUrl @var string $affiliateButtonText */ ?>
+<?php /** @var string $title @var string $date @var string $dateIso @var string $thumb @var string $content @var bool $isProduct @var string $productPrice @var string $productShortDescription @var string $productSku @var array $productCategories @var array $productTags @var string $productPurchaseForm @var array $affiliateLinks */ ?>
 <article class="texto-completo<?php echo $isProduct ? ' texto-completo--produto' : ' texto-completo--artigo'; ?>">
   <h1 class="titulo-pagina"><?php echo esc_html($title); ?></h1>
 
@@ -14,6 +14,19 @@
       <div class="produto__painel">
         <?php if ($productShortDescription) : ?>
           <div class="prosa produto__descricao-curta"><?php echo wp_kses_post($productShortDescription); ?></div>
+        <?php endif; ?>
+        <?php if ($productPrice || $productPurchaseForm || $affiliateLinks) : ?>
+          <div class="produto__compra" aria-label="Comprar produto">
+            <?php if ($productPrice) : ?><div class="produto__preco"><?php echo wp_kses_post($productPrice); ?></div><?php endif; ?>
+            <?php if ($productPurchaseForm) : ?><?php echo $productPurchaseForm; ?><?php endif; ?>
+            <?php if ($affiliateLinks) : ?>
+              <div class="produto__links-afiliados" aria-label="Links de compra">
+                <?php foreach ($affiliateLinks as $affiliateLink) : ?>
+                  <a class="produto__cta" href="<?php echo esc_url($affiliateLink['url']); ?>" target="_blank" rel="nofollow sponsored noopener"><?php echo esc_html($affiliateLink['label']); ?></a>
+                <?php endforeach; ?>
+              </div>
+            <?php endif; ?>
+          </div>
         <?php endif; ?>
       </div>
     </section>

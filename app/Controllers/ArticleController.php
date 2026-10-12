@@ -19,6 +19,9 @@ final class ArticleController extends Controller
         $productPurchaseForm = '';
         $affiliateUrl = '';
         $affiliateButtonText = '';
+        $physicalEditionUrl = '';
+        $ebookEditionUrl = '';
+        $affiliateLinks = [];
 
         if ($product instanceof \WC_Product) {
             $GLOBALS['product'] = $product;
@@ -27,6 +30,8 @@ final class ArticleController extends Controller
             $productSku = (string) $product->get_sku();
             $productCategories = self::productTerms($product->get_id(), 'product_cat');
             $productTags = self::productTerms($product->get_id(), 'product_tag');
+            $physicalEditionUrl = (string) get_post_meta($product->get_id(), '_clo_physical_edition_url', true);
+            $ebookEditionUrl = (string) get_post_meta($product->get_id(), '_clo_ebook_affiliate_url', true);
 
             if ($product->is_type('external')) {
                 $affiliateUrl = (string) $product->get_product_url();
@@ -38,14 +43,27 @@ final class ArticleController extends Controller
             }
         }
 
+        $affiliateCandidates = [];
+        if ($affiliateUrl !== '') {
+            $affiliateCandidates[] = [
+                'url' => $affiliateUrl,
+                'label' => $affiliateButtonText ?: 'Comprar',
+            ];
+        }
+        if ($physicalEditionUrl !== '') {
+            $affiliateCandidates[] = ['url' => $physicalEditionUrl, 'label' => 'Comprar edição física'];
+        }
+        if ($ebookEditionUrl !== '') {
+            $affiliateCandidates[] = ['url' => $ebookEditionUrl, 'label' => 'Comprar e-book'];
+        }
+        $affiliateLinks = self::uniqueAffiliateLinks($affiliateCandidates);
+
         $this->render('pages/article', [
             'title'     => get_the_title(),
             'date'      => $isProduct ? '' : get_the_date(),
             'dateIso'   => $isProduct ? '' : get_the_date('c'),
             'thumb'     => get_the_post_thumbnail_url(null, 'full') ?: '',
             'content'   => apply_filters('the_content', get_the_content()),
-            'physicalEditionUrl' => $isProduct ? (string) get_post_meta(get_the_ID(), '_clo_physical_edition_url', true) : '',
-            'ebookEditionUrl' => $isProduct ? (string) get_post_meta(get_the_ID(), '_clo_ebook_affiliate_url', true) : '',
             'isProduct' => $isProduct,
             'productPrice' => $productPrice,
             'productShortDescription' => $productShortDescription,
@@ -53,10 +71,24 @@ final class ArticleController extends Controller
             'productCategories' => $productCategories,
             'productTags' => $productTags,
             'productPurchaseForm' => $productPurchaseForm,
-            'affiliateUrl' => $affiliateUrl,
-            'affiliateButtonText' => $affiliateButtonText,
-            'bodyClass' => $isProduct ? 'pg-produto' . ($affiliateUrl ? ' pg-produto--afiliado' : '') : 'pg-texto',
+            'affiliateLinks' => $affiliateLinks,
+            'bodyClass' => $isProduct ? 'pg-produto' . ($affiliateLinks ? ' pg-produto--afiliado' : '') : 'pg-texto',
         ]);
+    }
+
+    private static function uniqueAffiliateLinks(array $links): array
+    {
+        $unique = [];
+        $seen = [];
+        foreach ($links as $link) {
+            $url = isset($link['url']) ? esc_url_raw((string) $link['url']) : '';
+            if (!preg_match('~^https?://~i', $url) || isset($seen[$url])) {
+                continue;
+            }
+            $seen[$url] = true;
+            $unique[] = ['url' => $url, 'label' => (string) ($link['label'] ?? 'Comprar')];
+        }
+        return $unique;
     }
 
     private static function productTerms(int $productId, string $taxonomy): array
