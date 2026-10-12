@@ -9,7 +9,6 @@
         <?php if ($productShortDescription) : ?><div class="prosa produto__descricao-curta"><?php echo wp_kses_post($productShortDescription); ?></div><?php endif; ?>
       </div>
     </section>
-    <div class="prosa produto__descricao-completa"><?php echo wp_kses_post($content); ?></div>
     <div class="produto__compra" aria-label="Comprar produto">
       <?php if ($productPrice) : ?><div class="produto__preco"><?php echo wp_kses_post($productPrice); ?></div><?php endif; ?>
       <?php if ($affiliateUrl) : ?><a class="produto__cta" href="<?php echo esc_url($affiliateUrl); ?>" target="_blank" rel="nofollow sponsored noopener"><?php echo esc_html($affiliateButtonText ?: 'Comprar'); ?></a>
@@ -21,6 +20,8 @@
         </div>
       <?php endif; ?>
     </div>
+    <div class="prosa produto__descricao-completa"><?php echo wp_kses_post($content); ?></div>
+    <?php \CamilaOliveira\Core\View::render('partials/newsletter'); ?>
   <?php else : ?>
     <?php if ($thumb) : ?><figure class="texto-completo__foto"><img src="<?php echo esc_url($thumb); ?>" alt=""></figure><?php endif; ?>
     <div class="prosa"><?php echo wp_kses_post($content); ?></div>

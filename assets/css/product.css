@@ -8,8 +8,8 @@
 .produto__capa { margin: 0; background: var(--linho); }
 .produto__capa img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .produto__painel { min-width: 0; }
-.produto__descricao-curta { max-width: none; margin: 0; }
-.produto__compra { display: grid; justify-items: start; gap: .85rem; margin: 2rem 0 0; }
+.texto-completo--produto .produto__descricao-curta { max-width: none; margin: 0; }
+.produto__compra { display: grid; justify-items: start; gap: .85rem; margin: 1.5rem 0 0; }
 .produto__preco { font: 600 1.35rem/1.3 var(--sans); }
 .produto__preco p { margin: 0; }
 .produto__alternativas { display: flex; flex-wrap: wrap; gap: .5rem; }
