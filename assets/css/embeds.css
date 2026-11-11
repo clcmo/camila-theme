@@ -1,0 +1,25 @@
+.midia-incorporada {
+  width: min(var(--larga), 100% - 2 * var(--respiro));
+  margin: clamp(2.5rem, 6vw, 4.5rem) auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fio);
+}
+.midia-incorporada h2 {
+  margin-bottom: 1rem;
+  font: 700 1.05rem/1.2 var(--sans);
+  text-transform: uppercase;
+}
+.midia-incorporada__conteudo {
+  max-width: 100%;
+}
+.midia-incorporada__conteudo iframe {
+  display: block;
+  max-width: 100%;
+  border: 0;
+}
+.midia-incorporada__link {
+  font-family: var(--sans);
+}
+.midia-incorporada--home {
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+}

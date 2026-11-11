@@ -43,3 +43,14 @@ use CamilaOliveira\Core\View;
   </ul>
 </section>
 <?php endif; ?>
+
+<?php if ($adEmbed['html'] || $adEmbed['url']) : ?>
+<section class="midia-incorporada midia-incorporada--anuncio midia-incorporada--home" aria-labelledby="t-anuncio-home">
+  <h2 id="t-anuncio-home">Publicidade</h2>
+  <?php if ($adEmbed['html']) : ?>
+    <div class="midia-incorporada__conteudo"><?php echo wp_kses($adEmbed['html'], \CamilaOliveira\Models\MediaEmbed::allowedHtml(), ['https']); ?></div>
+  <?php else : ?>
+    <a class="midia-incorporada__link" href="<?php echo esc_url($adEmbed['url']); ?>" target="_blank" rel="sponsored noopener">Ver publicidade <span aria-hidden="true">↗</span></a>
+  <?php endif; ?>
+</section>
+<?php endif; ?>
