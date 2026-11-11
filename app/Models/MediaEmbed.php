@@ -1,9 +1,12 @@
 <?php
 namespace CamilaOliveira\Models;
 
-/** Sanitiza e prepara links ou códigos iframe de serviços externos. */
+/** Sanitiza e prepara links, iframes e o script de publicidade da UOL. */
 final class MediaEmbed
 {
+    private const AFFILIATE_SCRIPT_HOST = 'conteudo.jsuol.com.br';
+    private const AFFILIATE_SCRIPT_PATH = '/p/afiliados/adrequisitor/affiliatedAdCreative.js';
+
     public static function sanitizeInput(string $value): string
     {
         $value = trim($value);
@@ -12,6 +15,21 @@ final class MediaEmbed
         }
 
         return self::sanitize($value);
+    }
+
+    public static function sanitizeAdInput(string $value): string
+    {
+        $value = trim($value);
+        if (preg_match('~<\s*script\b~i', $value)) {
+            $src = self::affiliateScriptSource($value);
+            return $src === '' ? '' : self::affiliateScriptTag($src);
+        }
+
+        if (preg_match('~^https://~i', $value) && self::isAffiliateScriptUrl($value)) {
+            return self::affiliateScriptTag($value);
+        }
+
+        return self::sanitizeInput($value);
     }
 
     public static function sanitize(string $html): string
@@ -36,6 +54,16 @@ final class MediaEmbed
         return ['html' => self::sanitize($value), 'url' => ''];
     }
 
+    public static function prepareAd(string $value): array
+    {
+        $value = self::sanitizeAdInput($value);
+        if (preg_match('~^<script\b~i', $value)) {
+            return ['html' => $value, 'url' => ''];
+        }
+
+        return self::prepare($value);
+    }
+
     public static function allowedHtml(): array
     {
         return [
@@ -52,5 +80,51 @@ final class MediaEmbed
                 'sandbox' => true,
             ],
         ];
+    }
+
+    public static function allowedAdHtml(): array
+    {
+        return array_merge(self::allowedHtml(), [
+            'script' => [
+                'id' => true,
+                'language' => true,
+                'src' => true,
+            ],
+        ]);
+    }
+
+    private static function affiliateScriptSource(string $html): string
+    {
+        if (preg_match_all('~<\s*script\b([^>]*)>.*?<\s*/\s*script\s*>~is', $html, $scripts) !== 1) {
+            return '';
+        }
+        if (preg_match('~\bsrc\s*=\s*(["\'])(.*?)\1~is', $scripts[1][0], $source) !== 1) {
+            return '';
+        }
+
+        $src = html_entity_decode($source[2], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return self::isAffiliateScriptUrl($src) ? $src : '';
+    }
+
+    private static function isAffiliateScriptUrl(string $url): bool
+    {
+        $parts = wp_parse_url($url);
+        if (!is_array($parts)
+            || strtolower((string) ($parts['scheme'] ?? '')) !== 'https'
+            || strtolower((string) ($parts['host'] ?? '')) !== self::AFFILIATE_SCRIPT_HOST
+            || ($parts['path'] ?? '') !== self::AFFILIATE_SCRIPT_PATH
+            || isset($parts['user'])
+            || isset($parts['pass'])
+            || (isset($parts['port']) && (int) $parts['port'] !== 443)
+            || isset($parts['fragment'])) {
+            return false;
+        }
+
+        return esc_url_raw($url, ['https']) !== '';
+    }
+
+    private static function affiliateScriptTag(string $src): string
+    {
+        return '<script id="affiliatedScript" language="JavaScript1.1" src="' . esc_attr($src) . '"></script>';
     }
 }

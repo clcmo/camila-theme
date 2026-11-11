@@ -18,7 +18,7 @@ final class HomeController extends Controller
             'videos'     => Video::latest(3),
             'sounds'     => Sound::latest(3),
             'channelUrl' => CustomizerController::get('clo_youtube_channel'),
-            'adEmbed'    => MediaEmbed::prepare(CustomizerController::get('clo_home_ad_code')),
+            'adEmbed'    => MediaEmbed::prepareAd(CustomizerController::get('clo_home_ad_code')),
             'booksUrl'   => home_url('/livros/'),
         ]);
     }

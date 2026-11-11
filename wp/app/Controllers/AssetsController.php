@@ -27,6 +27,9 @@ final class AssetsController
         if (is_home() || is_archive() || is_search()) {
             self::enqueueModule('blog');
         }
+        if (is_front_page() || is_singular('post')) {
+            self::enqueueModule('embeds');
+        }
         if (is_page('contato')) {
             self::enqueueModule('forms');
         }

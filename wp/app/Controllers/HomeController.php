@@ -2,7 +2,7 @@
 namespace CamilaOliveira\Controllers;
 
 use CamilaOliveira\Core\Controller;
-use CamilaOliveira\Models\{Book, Video, Sound};
+use CamilaOliveira\Models\{Book, Video, Sound, MediaEmbed};
 
 final class HomeController extends Controller
 {
@@ -18,6 +18,7 @@ final class HomeController extends Controller
             'videos'     => Video::latest(3),
             'sounds'     => Sound::latest(3),
             'channelUrl' => CustomizerController::get('clo_youtube_channel'),
+            'adEmbed'    => MediaEmbed::prepareAd(CustomizerController::get('clo_home_ad_code')),
             'booksUrl'   => home_url('/livros/'),
         ]);
     }

@@ -45,7 +45,7 @@ final class CustomizerController
             'clo_newsletter_code'  => ['Shortcode de newsletter (opcional)', 'text', 'sanitize_text_field'],
             'clo_youtube_channel'  => ['Endereço do canal no YouTube', 'url', 'esc_url_raw'],
             'clo_books_intro'      => ['Texto de abertura da página Livros', 'textarea', 'sanitize_textarea_field'],
-            'clo_home_ad_code'     => ['Código ou link HTTPS da publicidade na página inicial', 'textarea', [MediaEmbed::class, 'sanitizeInput']],
+            'clo_home_ad_code'     => ['Código ou link HTTPS da publicidade na página inicial', 'textarea', [MediaEmbed::class, 'sanitizeAdInput']],
         ];
         foreach ($fields as $id => [$label, $type, $sanitize]) {
             $wp->add_setting($id, ['default' => self::defaults()[$id], 'sanitize_callback' => $sanitize]);

@@ -1,6 +1,6 @@
 <?php
 use CamilaOliveira\Core\View;
-/** @var string $heroUrl @var string $heroAlt @var array $books @var array $videos @var array $sounds @var string $channelUrl @var string $booksUrl */
+/** @var string $heroUrl @var string $heroAlt @var array $books @var array $videos @var array $sounds @var string $channelUrl @var string $booksUrl @var array $adEmbed */
 ?>
 <section class="capa">
   <?php View::render('partials/brand', ['class' => 'marca--capa', 'tag' => 'h1']); ?>
@@ -41,5 +41,16 @@ use CamilaOliveira\Core\View;
   <ul class="sons">
     <?php foreach ($sounds as $sound) { View::render('partials/sound-item', ['sound' => $sound]); } ?>
   </ul>
+</section>
+<?php endif; ?>
+
+<?php if ($adEmbed['html'] || $adEmbed['url']) : ?>
+<section class="midia-incorporada midia-incorporada--anuncio midia-incorporada--home" aria-labelledby="t-anuncio-home">
+  <h2 id="t-anuncio-home">Publicidade</h2>
+  <?php if ($adEmbed['html']) : ?>
+    <div class="midia-incorporada__conteudo"><?php echo wp_kses($adEmbed['html'], \CamilaOliveira\Models\MediaEmbed::allowedAdHtml(), ['https']); ?></div>
+  <?php else : ?>
+    <a class="midia-incorporada__link" href="<?php echo esc_url($adEmbed['url']); ?>" target="_blank" rel="sponsored noopener">Ver publicidade <span aria-hidden="true">↗</span></a>
+  <?php endif; ?>
 </section>
 <?php endif; ?>

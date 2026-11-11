@@ -85,7 +85,7 @@
       <section class="midia-incorporada midia-incorporada--anuncio" aria-labelledby="t-anuncio-post">
         <h2 id="t-anuncio-post">Publicidade</h2>
         <?php if ($articleAd['html']) : ?>
-          <div class="midia-incorporada__conteudo"><?php echo wp_kses($articleAd['html'], \CamilaOliveira\Models\MediaEmbed::allowedHtml(), ['https']); ?></div>
+          <div class="midia-incorporada__conteudo"><?php echo wp_kses($articleAd['html'], \CamilaOliveira\Models\MediaEmbed::allowedAdHtml(), ['https']); ?></div>
         <?php else : ?>
           <a class="midia-incorporada__link" href="<?php echo esc_url($articleAd['url']); ?>" target="_blank" rel="sponsored noopener">Ver publicidade <span aria-hidden="true">↗</span></a>
         <?php endif; ?>

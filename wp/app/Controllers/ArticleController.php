@@ -2,6 +2,7 @@
 namespace CamilaOliveira\Controllers;
 
 use CamilaOliveira\Core\Controller;
+use CamilaOliveira\Models\MediaEmbed;
 
 /** Texto individual do blog (single.php) e de vídeos/sons (single-video.php, single-som.php). */
 final class ArticleController extends Controller
@@ -72,6 +73,7 @@ final class ArticleController extends Controller
             'productTags' => $productTags,
             'productPurchaseForm' => $productPurchaseForm,
             'affiliateLinks' => $affiliateLinks,
+            'articleAd' => $isProduct ? ['html' => '', 'url' => ''] : MediaEmbed::prepareAd((string) get_post_meta(get_the_ID(), '_clo_article_ad_code', true)),
             'bodyClass' => $isProduct ? 'pg-produto' . ($affiliateLinks ? ' pg-produto--afiliado' : '') : 'pg-texto',
         ]);
     }

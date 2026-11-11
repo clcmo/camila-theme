@@ -11,7 +11,7 @@
 
 - **Livros**: capa = imagem destacada; campos Ano, Editora e **Onde comprar** (`Loja | https://…`, uma por linha); organize em Coleções (Ficção, Não ficção…).
 - **Vídeos**: cole o link do YouTube. **Sons**: escolha o áudio na biblioteca.
-- **Posts**: no painel **Publicidade e playlist**, informe um link HTTPS de serviço compatível com oEmbed ou cole o código `<iframe>` HTTPS. A publicidade da página inicial fica no Personalizador, no campo **Código ou link HTTPS da publicidade na página inicial**. Códigos de script são removidos; serviços sem oEmbed devem ser fornecidos como iframe.
+- **Posts**: no painel **Publicidade e playlist**, informe um link HTTPS de serviço compatível com oEmbed, cole um `<iframe>` HTTPS ou use o script de afiliados da UOL (`conteudo.jsuol.com.br/p/afiliados/adrequisitor/affiliatedAdCreative.js`). A publicidade da página inicial fica no Personalizador, no campo **Código ou link HTTPS da publicidade na página inicial**. Somente esse script da UOL é permitido; scripts de outros domínios são removidos.
 
 ## WooCommerce
 

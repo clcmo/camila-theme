@@ -15,7 +15,7 @@ final class AdminController
         Video::TYPE => ['_video_youtube' => 'esc_url_raw'],
         Sound::TYPE => ['_som_url' => 'esc_url_raw', '_som_duracao' => 'sanitize_text_field'],
         'post'      => [
-            '_clo_article_ad_code' => [MediaEmbed::class, 'sanitizeInput'],
+            '_clo_article_ad_code' => [MediaEmbed::class, 'sanitizeAdInput'],
             '_clo_article_playlist' => [MediaEmbed::class, 'sanitizeInput'],
         ],
     ];

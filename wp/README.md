@@ -5,12 +5,13 @@
 1. Aparência → Temas → Adicionar novo → Enviar tema → escolha `camila-oliveira.zip` → Ativar.
 2. Crie as páginas **Sobre**, **Livros** (slug `livros`), **Contato** (slug `contato`), **Vídeos** (`videos`) e **Sons** (`sons`); o tema usa o template de cada slug automaticamente.
 3. Em Configurações → Leitura, defina a página inicial estática e a página de posts como **Blog**.
-4. Aparência → Personalizar → "Camila L. Oliveira": foto da capa, chamada da newsletter, canal do YouTube.
+4. Aparência → Personalizar → "Camila L. Oliveira": foto da capa, chamada da newsletter, canal do YouTube e publicidade da página inicial.
 
 ## Conteúdo próprio (menu lateral do painel)
 
 - **Livros**: capa = imagem destacada; campos Ano, Editora e **Onde comprar** (`Loja | https://…`, uma por linha); organize em Coleções (Ficção, Não ficção…).
 - **Vídeos**: cole o link do YouTube. **Sons**: escolha o áudio na biblioteca.
+- **Posts**: no painel **Publicidade**, informe um link HTTPS de serviço compatível com oEmbed, cole um `<iframe>` HTTPS ou use o script de afiliados da UOL (`conteudo.jsuol.com.br/p/afiliados/adrequisitor/affiliatedAdCreative.js`). A publicidade da página inicial fica no Personalizador. Somente esse script da UOL é permitido; scripts de outros domínios são removidos.
 
 ## WooCommerce
 
