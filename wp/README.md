@@ -11,7 +11,7 @@
 
 - **Livros**: capa = imagem destacada; campos Ano, Editora e **Onde comprar** (`Loja | https://…`, uma por linha); organize em Coleções (Ficção, Não ficção…).
 - **Vídeos**: cole o link do YouTube. **Sons**: escolha o áudio na biblioteca.
-- **Posts**: no painel **Publicidade e playlist**, informe um link HTTPS de serviço compatível com oEmbed, cole um `<iframe>` HTTPS ou use o script de afiliados da UOL (`conteudo.jsuol.com.br/p/afiliados/adrequisitor/affiliatedAdCreative.js`). Links de playlists do YouTube são incorporados automaticamente. A publicidade da página inicial fica no Personalizador. Somente esse script da UOL é permitido; scripts de outros domínios são removidos.
+- **Posts**: no painel **Publicidade e playlist**, informe um link HTTPS de serviço compatível com oEmbed, cole um `<iframe>` HTTPS ou use o script de afiliados da UOL (`conteudo.jsuol.com.br/p/afiliados/adrequisitor/affiliatedAdCreative.js`). Links de playlists do YouTube são incorporados automaticamente. A publicidade da página inicial fica no Personalizador; cole o script da UOL ou um iframe HTTPS. Scripts UOL permitidos são executados em um iframe isolado; scripts de outros domínios são removidos.
 - Blocos de mídia do Gutenberg são exibidos no conteúdo do post. Para anúncios da UOL, use o campo próprio **Publicidade**; o WordPress pode remover scripts colados diretamente no conteúdo, conforme as permissões da conta.
 
 ## WooCommerce

@@ -63,7 +63,8 @@ final class MediaEmbed
     {
         $value = self::sanitizeAdInput($value);
         if (preg_match('~^<script\b~i', $value)) {
-            return ['html' => $value, 'url' => ''];
+            $src = self::affiliateScriptSource($value);
+            return ['html' => self::affiliateScriptIframe($src), 'url' => ''];
         }
 
         return self::prepare($value);
@@ -89,13 +90,17 @@ final class MediaEmbed
 
     public static function allowedAdHtml(): array
     {
-        return array_merge(self::allowedHtml(), [
-            'script' => [
-                'id' => true,
-                'language' => true,
-                'src' => true,
-            ],
-        ]);
+        return [
+            'iframe' => array_merge(self::allowedHtml()['iframe'], [
+                'srcdoc' => true,
+            ]),
+        ];
+    }
+
+    private static function affiliateScriptIframe(string $src): string
+    {
+        $srcdoc = '<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0"><script id="affiliatedScript" language="JavaScript1.1" src="' . esc_url($src) . '"></script></body></html>';
+        return '<iframe title="Publicidade UOL" width="728" height="90" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" srcdoc="' . esc_attr($srcdoc) . '"></iframe>';
     }
 
     private static function affiliateScriptSource(string $html): string
