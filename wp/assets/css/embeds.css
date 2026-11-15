@@ -20,6 +20,22 @@
 .midia-incorporada__link {
   font-family: var(--sans);
 }
+.prosa .wp-block-embed {
+  max-width: 100%;
+  margin: clamp(2rem, 5vw, 3rem) auto;
+}
+.prosa iframe {
+  display: block;
+  max-width: 100%;
+  border: 0;
+}
+.prosa .wp-block-embed-youtube iframe,
+.prosa iframe[src*="youtube.com/embed/"],
+.prosa iframe[src*="youtube-nocookie.com/embed/"] {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
 .midia-incorporada--home {
   margin-top: clamp(3.5rem, 8vw, 6rem);
 }

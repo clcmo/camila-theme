@@ -14,7 +14,10 @@ final class AdminController
         Book::TYPE  => ['_livro_ano' => 'sanitize_text_field', '_livro_editora' => 'sanitize_text_field', '_livro_compra' => 'sanitize_textarea_field'],
         Video::TYPE => ['_video_youtube' => 'esc_url_raw'],
         Sound::TYPE => ['_som_url' => 'esc_url_raw', '_som_duracao' => 'sanitize_text_field'],
-        'post'      => ['_clo_article_ad_code' => [MediaEmbed::class, 'sanitizeAdInput']],
+        'post'      => [
+            '_clo_article_ad_code' => [MediaEmbed::class, 'sanitizeAdInput'],
+            '_clo_article_playlist' => [MediaEmbed::class, 'sanitizeInput'],
+        ],
     ];
 
     public static function init(): void
@@ -25,7 +28,7 @@ final class AdminController
 
     public static function boxes(): void
     {
-        add_meta_box('clo_article_media', 'Publicidade', [self::class, 'articleMediaBox'], 'post', 'normal', 'default');
+        add_meta_box('clo_article_media', 'Publicidade e playlist', [self::class, 'articleMediaBox'], 'post', 'normal', 'default');
         add_meta_box('clo_livro', 'Dados do livro', [self::class, 'bookBox'], Book::TYPE, 'normal', 'high');
         add_meta_box('clo_video', 'Vídeo do YouTube', [self::class, 'videoBox'], Video::TYPE, 'normal', 'high');
         add_meta_box('clo_som', 'Arquivo de áudio', [self::class, 'soundBox'], Sound::TYPE, 'normal', 'high');
@@ -59,8 +62,8 @@ final class AdminController
         }
         $fields = self::FIELDS[get_post_type($postId)] ?? [];
         foreach ($fields as $key => $sanitize) {
-            if (isset($_POST[$key])) {
-                update_post_meta($postId, $key, $sanitize(wp_unslash($_POST[$key])));
+            if (isset($_POST[$key]) && is_string($_POST[$key])) {
+                update_post_meta($postId, $key, call_user_func($sanitize, wp_unslash($_POST[$key])));
             }
         }
     }

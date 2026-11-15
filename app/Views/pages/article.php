@@ -80,7 +80,7 @@
     <?php if ($thumb) : ?>
       <figure class="texto-completo__foto"><img src="<?php echo esc_url($thumb); ?>" alt=""></figure>
     <?php endif; ?>
-    <div class="prosa"><?php echo wp_kses_post($content); ?></div>
+    <div class="prosa"><?php echo $content; ?></div>
     <?php if ($articleAd['html'] || $articleAd['url']) : ?>
       <section class="midia-incorporada midia-incorporada--anuncio" aria-labelledby="t-anuncio-post">
         <h2 id="t-anuncio-post">Publicidade</h2>

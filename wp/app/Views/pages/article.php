@@ -1,4 +1,4 @@
-<?php /** @var string $title @var string $date @var string $dateIso @var string $thumb @var string $content @var bool $isProduct @var string $productPrice @var string $productShortDescription @var string $productSku @var array $productCategories @var array $productTags @var string $productPurchaseForm @var array $affiliateLinks @var array $articleAd */ ?>
+<?php /** @var string $title @var string $date @var string $dateIso @var string $thumb @var string $content @var bool $isProduct @var string $productPrice @var string $productShortDescription @var string $productSku @var array $productCategories @var array $productTags @var string $productPurchaseForm @var array $affiliateLinks @var array $articleAd @var array $playlist */ ?>
 <article class="texto-completo<?php echo $isProduct ? ' texto-completo--produto' : ' texto-completo--artigo'; ?>">
   <h1 class="titulo-pagina"><?php echo esc_html($title); ?></h1>
 
@@ -80,7 +80,7 @@
     <?php if ($thumb) : ?>
       <figure class="texto-completo__foto"><img src="<?php echo esc_url($thumb); ?>" alt=""></figure>
     <?php endif; ?>
-    <div class="prosa"><?php echo wp_kses_post($content); ?></div>
+    <div class="prosa"><?php echo $content; ?></div>
     <?php if ($articleAd['html'] || $articleAd['url']) : ?>
       <section class="midia-incorporada midia-incorporada--anuncio" aria-labelledby="t-anuncio-post">
         <h2 id="t-anuncio-post">Publicidade</h2>
@@ -88,6 +88,16 @@
           <div class="midia-incorporada__conteudo"><?php echo wp_kses($articleAd['html'], \CamilaOliveira\Models\MediaEmbed::allowedAdHtml(), ['https']); ?></div>
         <?php else : ?>
           <a class="midia-incorporada__link" href="<?php echo esc_url($articleAd['url']); ?>" target="_blank" rel="sponsored noopener">Ver publicidade <span aria-hidden="true">↗</span></a>
+        <?php endif; ?>
+      </section>
+    <?php endif; ?>
+    <?php if ($playlist['html'] || $playlist['url']) : ?>
+      <section class="midia-incorporada midia-incorporada--playlist" aria-labelledby="t-playlist-post">
+        <h2 id="t-playlist-post">Playlist</h2>
+        <?php if ($playlist['html']) : ?>
+          <div class="midia-incorporada__conteudo"><?php echo wp_kses($playlist['html'], \CamilaOliveira\Models\MediaEmbed::allowedHtml(), ['https']); ?></div>
+        <?php else : ?>
+          <a class="midia-incorporada__link" href="<?php echo esc_url($playlist['url']); ?>" target="_blank" rel="noopener">Abrir playlist <span aria-hidden="true">↗</span></a>
         <?php endif; ?>
       </section>
     <?php endif; ?>

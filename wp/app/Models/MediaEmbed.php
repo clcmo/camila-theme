@@ -45,6 +45,11 @@ final class MediaEmbed
         }
 
         if (preg_match('~^https://~i', $value)) {
+            $playlistEmbed = self::youtubePlaylistEmbed($value);
+            if ($playlistEmbed !== '') {
+                return ['html' => self::sanitize($playlistEmbed), 'url' => $value];
+            }
+
             return [
                 'html' => self::sanitize((string) wp_oembed_get($value)),
                 'url' => $value,
@@ -126,5 +131,28 @@ final class MediaEmbed
     private static function affiliateScriptTag(string $src): string
     {
         return '<script id="affiliatedScript" language="JavaScript1.1" src="' . esc_attr($src) . '"></script>';
+    }
+
+    private static function youtubePlaylistEmbed(string $url): string
+    {
+        $parts = wp_parse_url($url);
+        if (!is_array($parts)
+            || strtolower((string) ($parts['scheme'] ?? '')) !== 'https'
+            || !in_array(strtolower((string) ($parts['host'] ?? '')), ['youtube.com', 'www.youtube.com'], true)
+            || isset($parts['user'])
+            || isset($parts['pass'])
+            || (isset($parts['port']) && (int) $parts['port'] !== 443)
+            || !in_array(rtrim((string) ($parts['path'] ?? ''), '/'), ['/playlist', '/watch', '/embed/videoseries'], true)) {
+            return '';
+        }
+
+        parse_str((string) ($parts['query'] ?? ''), $query);
+        $playlistId = $query['list'] ?? '';
+        if (!is_string($playlistId) || !preg_match('~^[A-Za-z0-9_-]+$~D', $playlistId)) {
+            return '';
+        }
+
+        $src = 'https://www.youtube-nocookie.com/embed/videoseries?list=' . rawurlencode($playlistId);
+        return '<iframe title="Playlist do YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen src="' . esc_url($src) . '"></iframe>';
     }
 }
