@@ -339,6 +339,38 @@ p {
   font-family: var(--sans);
   font-size: 0.95rem;
 }
+.mailpoet-modal {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  background: #fff;
+  color: var(--texto);
+}
+.mailpoet-modal::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+.mailpoet-modal__header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.35rem 0.5rem 0;
+}
+.mailpoet-modal__close {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0.65rem 0.85rem;
+  font: 500 0.9rem var(--sans);
+}
+.mailpoet-modal__iframe {
+  display: block;
+  width: 100%;
+  height: min(32rem, calc(100dvh - 5rem));
+  max-height: calc(100dvh - 5rem);
+  border: 0;
+}
 .aviso {
   padding: 0.8rem 1rem;
   border-left: 3px solid var(--preto);
@@ -521,6 +553,14 @@ p {
     max-width: none;
     width: 100%;
     min-width: 0;
+  }
+  .mailpoet-modal {
+    width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1rem);
+  }
+  .mailpoet-modal__iframe {
+    height: min(32rem, calc(100dvh - 4rem));
+    max-height: calc(100dvh - 4rem);
   }
   .capa__foto img {
     aspect-ratio: 4 / 5;

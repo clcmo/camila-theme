@@ -2,6 +2,68 @@
 (() => {
   'use strict';
 
+  const mailpoetModal = document.createElement('dialog');
+  mailpoetModal.className = 'mailpoet-modal';
+  mailpoetModal.setAttribute('aria-labelledby', 'mailpoet-modal-title');
+  mailpoetModal.innerHTML = `
+    <div class="mailpoet-modal__header">
+      <h2 class="sr" id="mailpoet-modal-title">Receba a amostra por e-mail</h2>
+      <button class="mailpoet-modal__close" type="button">Fechar</button>
+    </div>
+    <iframe class="mailpoet-modal__iframe" title="Formulário para receber a amostra por e-mail"></iframe>
+  `;
+  document.body.appendChild(mailpoetModal);
+
+  const mailpoetFrame = mailpoetModal.querySelector('.mailpoet-modal__iframe');
+  const mailpoetClose = mailpoetModal.querySelector('.mailpoet-modal__close');
+  let mailpoetTrigger = null;
+
+  mailpoetClose.addEventListener('click', () => mailpoetModal.close());
+  mailpoetModal.addEventListener('click', (event) => {
+    if (event.target === mailpoetModal) mailpoetModal.close();
+  });
+  mailpoetModal.addEventListener('close', () => {
+    mailpoetFrame.src = 'about:blank';
+    mailpoetTrigger?.focus();
+  });
+
+  window.addEventListener('message', (event) => {
+    if (
+      event.origin !== window.location.origin ||
+      event.source !== mailpoetFrame.contentWindow ||
+      typeof event.data?.MailPoetIframeHeight !== 'string'
+    ) return;
+
+    const height = Number.parseFloat(event.data.MailPoetIframeHeight);
+    if (Number.isFinite(height) && height > 0) mailpoetFrame.style.height = `${height}px`;
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const link = target.closest('a[href]');
+    if (
+      !link ||
+      !mailpoetModal.showModal ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      (link.target && link.target !== '_self')
+    ) return;
+
+    const url = new URL(link.href, window.location.href);
+    if (url.origin !== window.location.origin || url.searchParams.get('mailpoet_form_iframe') !== '1') return;
+
+    event.preventDefault();
+    mailpoetTrigger = link;
+    mailpoetFrame.src = url.href;
+    mailpoetModal.showModal();
+    mailpoetClose.focus();
+  });
+
   /* Menu em tela cheia */
   const botao = document.querySelector('.topo__menu');
   const menu = document.getElementById('menu-principal');
